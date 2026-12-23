@@ -8,6 +8,7 @@ from fastmcp import FastMCP
 from app.config import settings
 from app.prompts import prompts_router
 from app.tools.activity import activity_router
+from app.tools.health_scores import health_scores_router
 from app.tools.menstrual_cycles import menstrual_cycles_router
 from app.tools.sleep import sleep_router
 from app.tools.timeseries import timeseries_router
@@ -40,6 +41,7 @@ mcp = FastMCP(
     - get_timeseries: Get time-series samples (intraday heart rate, weight) and, at resolution "1day",
       day values (resting HR, SpO2, HRV, VO2 max)
     - get_menstrual_cycles: Get menstrual cycle records (cycle day, phase, period and cycle lengths)
+    - get_health_scores: Get recovery, strain, sleep, readiness and other scores
 
     Available prompts:
     - present_health_data: Guidelines for formatting health data for human readability
@@ -122,6 +124,7 @@ mcp.mount(sleep_router)
 mcp.mount(workouts_router)
 mcp.mount(timeseries_router)
 mcp.mount(menstrual_cycles_router)
+mcp.mount(health_scores_router)
 
 # Mount prompts
 mcp.mount(prompts_router)

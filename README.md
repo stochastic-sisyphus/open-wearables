@@ -134,7 +134,7 @@ For production use, [Open Wearables Connect](https://openwearables.io/platform/c
 
 A built-in [Model Context Protocol](https://modelcontextprotocol.io) server gives Claude Desktop, Cursor and other MCP clients access to your users' wearable data. Ask "How did John sleep last week?" and the model fetches the right records itself. Keep in mind that the records it fetches are sent to the model provider behind your MCP client.
 
-Tools: `get_users`, `get_activity_summary`, `get_sleep_summary`, `get_workout_events`, `get_timeseries`, `get_menstrual_cycles`. Setup: [MCP server docs](https://openwearables.io/docs/mcp-server).
+Tools: `get_users`, `get_activity_summary`, `get_sleep_summary`, `get_workout_events`, `get_timeseries`, `get_menstrual_cycles`, `get_health_scores`. Setup: [MCP server docs](https://openwearables.io/docs/mcp-server).
 
 ### Developer portal
 
