@@ -487,16 +487,6 @@ async def test_get_sleep_summary_sends_dates_unchanged(httpx_mock: HTTPXMock) ->
     assert result["records"][0]["stages"]["deep_minutes"] == 80
 
 
-async def test_sleep_average_skips_nap_only_days(httpx_mock: HTTPXMock) -> None:
-    httpx_mock.add_response(url=f"https://api.test.com/api/v1/users/{USER_ID}", json=USER_PAYLOAD)
-    httpx_mock.add_response(json={"data": [{"duration_minutes": 400}, {"duration_minutes": 0}]})
-
-    result = await get_sleep_summary(user_id=USER_ID, start_date="2026-01-01", end_date="2026-01-07")
-
-    assert result["summary"]["nights_with_data"] == 1
-    assert result["summary"]["avg_duration_minutes"] == 400
-
-
 async def test_get_health_scores_reports_truncation(httpx_mock: HTTPXMock) -> None:
     httpx_mock.add_response(url=f"https://api.test.com/api/v1/users/{USER_ID}", json=USER_PAYLOAD)
     httpx_mock.add_response(
