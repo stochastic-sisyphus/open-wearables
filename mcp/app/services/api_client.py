@@ -112,6 +112,32 @@ class OpenWearablesClient:
         }
         return await self._request("GET", f"/api/v1/users/{user_id}/summaries/sleep", params=params)
 
+    async def get_health_scores(
+        self,
+        user_id: str,
+        start_date: str,
+        end_date: str,
+        category: str | None = None,
+        limit: int = 1000,
+    ) -> dict[str, Any]:
+        """
+        Get health scores for a user within a date range.
+
+        Args:
+            user_id: UUID of the user
+            start_date: Start date (YYYY-MM-DD format)
+            end_date: End date (YYYY-MM-DD format)
+            category: Optional score category (e.g., "recovery", "strain")
+            limit: Maximum number of records to return
+
+        Returns:
+            Paginated response with health scores
+        """
+        params: dict[str, Any] = {"start_date": start_date, "end_date": end_date, "limit": limit}
+        if category:
+            params["category"] = category
+        return await self._request("GET", f"/api/v1/users/{user_id}/health-scores", params=params)
+
     async def get_workouts(
         self,
         user_id: str,

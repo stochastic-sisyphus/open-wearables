@@ -12,6 +12,7 @@ MCP (Model Context Protocol) server for Open Wearables, enabling AI assistants l
 - **get_workout_events**: Get workout/exercise sessions for a user within a date range
 - **get_timeseries**: Get granular time-series samples (weight, SpO2, HRV, intraday heart rate, etc.)
 - **get_menstrual_cycles**: Get menstrual cycle records (cycle day, phase, period and cycle lengths)
+- **get_health_scores**: Get recovery, strain, sleep, readiness and other scores
 
 ## Prerequisites
 

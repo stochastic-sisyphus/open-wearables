@@ -12,6 +12,7 @@ import pytest
 from pytest_httpx import HTTPXMock
 
 from app.tools.activity import get_activity_summary
+from app.tools.health_scores import get_health_scores
 from app.tools.menstrual_cycles import get_menstrual_cycles
 from app.tools.sleep import get_sleep_summary
 from app.tools.timeseries import get_timeseries
@@ -46,6 +47,7 @@ async def test_get_users_returns_empty_envelope_on_auth_error(httpx_mock: HTTPXM
     "tool",
     [
         pytest.param(get_activity_summary, id="activity"),
+        pytest.param(get_health_scores, id="health_scores"),
         pytest.param(get_menstrual_cycles, id="menstrual_cycles"),
         pytest.param(get_sleep_summary, id="sleep"),
         pytest.param(get_workout_events, id="workouts"),
@@ -483,3 +485,31 @@ async def test_get_sleep_summary_sends_dates_unchanged(httpx_mock: HTTPXMock) ->
     assert result["period"] == {"start": "2026-01-01", "end": "2026-01-07"}
     assert result["records"][0]["date"] == "2026-01-07"
     assert result["records"][0]["stages"]["deep_minutes"] == 80
+
+
+async def test_sleep_average_skips_nap_only_days(httpx_mock: HTTPXMock) -> None:
+    httpx_mock.add_response(url=f"https://api.test.com/api/v1/users/{USER_ID}", json=USER_PAYLOAD)
+    httpx_mock.add_response(json={"data": [{"duration_minutes": 400}, {"duration_minutes": 0}]})
+
+    result = await get_sleep_summary(user_id=USER_ID, start_date="2026-01-01", end_date="2026-01-07")
+
+    assert result["summary"]["nights_with_data"] == 1
+    assert result["summary"]["avg_duration_minutes"] == 400
+
+
+async def test_get_health_scores_reports_truncation(httpx_mock: HTTPXMock) -> None:
+    httpx_mock.add_response(url=f"https://api.test.com/api/v1/users/{USER_ID}", json=USER_PAYLOAD)
+    httpx_mock.add_response(
+        json={
+            "data": [{"category": "recovery", "value": 39, "provider": "whoop"}],
+            "pagination": {"total_count": 2, "has_more": True},
+        }
+    )
+
+    result = await get_health_scores(
+        user_id=USER_ID, start_date="2026-01-01", end_date="2026-01-07", category="recovery"
+    )
+
+    assert result["records"][0]["value"] == 39
+    assert result["total"] == 2
+    assert result["truncated"] is True

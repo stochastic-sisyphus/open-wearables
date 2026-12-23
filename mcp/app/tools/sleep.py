@@ -129,7 +129,8 @@ async def get_sleep_summary(
 
         for record in records_data:
             duration = record.get("duration_minutes")
-            if duration is not None:
+            # A day with only naps reports 0 minutes of main sleep; it is not a night.
+            if duration:
                 durations.append(duration)
 
             # Carry the whole summary through instead of listing fields: the endpoint
